@@ -16,15 +16,15 @@ import net.sf.json.JSONObject;
 
 public class LocalDateTimeHandler extends DateTimeUtilCommon {
 
-	public LocalDateTime atStartOfDay(LocalDateTime date) {
+	public static LocalDateTime atStartOfDay(LocalDateTime date) {
 		return date.with(LocalTime.MIN);
 	}
 
-	public LocalDateTime atEndOfDay(LocalDateTime date) {
+	public static LocalDateTime atEndOfDay(LocalDateTime date) {
 		return date.with(LocalTime.MAX);
 	}
 
-	public String dateToStr(LocalDateTime date, String format, Locale locale) {
+	public static String dateToStr(LocalDateTime date, String format, Locale locale) {
 		if (date == null) {
 			return null;
 		}
@@ -36,11 +36,11 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 		return formatDateTime;
 	}
 
-	public String dateToStr(LocalDateTime date) {
+	public static String dateToStr(LocalDateTime date) {
 		return dateToStr(date, DateTimeUtilCommon.normalDateTimeFormat, null);
 	}
 
-	public String dateToStr(LocalDateTime date, String format) {
+	public static String dateToStr(LocalDateTime date, String format) {
 		return dateToStr(date, format, null);
 	}
 
@@ -54,7 +54,7 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 	 *                         { "id": "ISO", "calendarType": "iso8601" } }
 	 * @return
 	 */
-	private LocalDateTime localDateTimeJsonStrToLocalDateTime(String localDateTimeStr) {
+	private static LocalDateTime localDateTimeJsonStrToLocalDateTime(String localDateTimeStr) {
 		try {
 			JSONObject j = JSONObject.fromObject(localDateTimeStr);
 			return LocalDateTime.of(j.getInt("year"), j.getInt("monthValue"), j.getInt("dayOfMonth"), j.getInt("hour"),
@@ -64,19 +64,19 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 		}
 	}
 
-	public LocalDateTime stringToLocalDateTimeUnkonwFormat(String dateString) {
+	public static LocalDateTime stringToLocalDateTimeUnkonwFormat(String dateString) {
 		return stringToLocalDateTimeUnkonwFormat(dateString, null, null);
 	}
 
-	public LocalDateTime stringToLocalDateTimeUnkonwFormat(String dateString, Locale locale) {
+	public static LocalDateTime stringToLocalDateTimeUnkonwFormat(String dateString, Locale locale) {
 		return stringToLocalDateTimeUnkonwFormat(dateString, null, locale);
 	}
 
-	public LocalDateTime stringToLocalDateTime(String dateString, String pattern) {
+	public static LocalDateTime stringToLocalDateTime(String dateString, String pattern) {
 		return stringToLocalDateTimeUnkonwFormat(dateString, pattern, null);
 	}
 
-	public LocalDateTime stringToLocalDateTimeUnkonwFormat(String dateString, String pattern, Locale locale) {
+	public static LocalDateTime stringToLocalDateTimeUnkonwFormat(String dateString, String pattern, Locale locale) {
 		if (dateString.startsWith("{")) {
 			try {
 				return localDateTimeJsonStrToLocalDateTime(dateString);
@@ -116,7 +116,7 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 		return null;
 	}
 
-	public LocalDate findTheXWeekdayOfTheMonth(LocalDate date, int weekdayValue, int targetWeekCount) {
+	public static LocalDate findTheXWeekdayOfTheMonth(LocalDate date, int weekdayValue, int targetWeekCount) {
 		if (date == null) {
 			return null;
 		}
@@ -154,21 +154,21 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 		return null;
 	}
 
-	public LocalDate findLastDayOfMonth(LocalDate date) {
+	public static LocalDate findLastDayOfMonth(LocalDate date) {
 		if (date == null) {
 			return null;
 		}
 		return date.with(TemporalAdjusters.lastDayOfMonth());
 	}
 
-	public LocalDateTime findNextDayOfWeek(LocalDateTime datetime, DayOfWeek dayOfWeek) {
+	public static LocalDateTime findNextDayOfWeek(LocalDateTime datetime, DayOfWeek dayOfWeek) {
 		while (!dayOfWeek.equals(datetime.getDayOfWeek())) {
 			datetime = datetime.plusDays(1);
 		}
 		return datetime.withHour(0).withMinute(0).withSecond(0).withNano(0);
 	}
 
-	public LocalDateTime findLastDayOfWeek(LocalDateTime datetime, DayOfWeek dayOfWeek) {
+	public static LocalDateTime findLastDayOfWeek(LocalDateTime datetime, DayOfWeek dayOfWeek) {
 		while (!dayOfWeek.equals(datetime.getDayOfWeek())) {
 			datetime = datetime.minusDays(1);
 		}
@@ -178,7 +178,7 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 	/**
 	 * please input US date
 	 */
-	public boolean isUSWinterTime(LocalDate usDate) {
+	public static boolean isUSWinterTime(LocalDate usDate) {
 		if (usDate == null) {
 			return false;
 		}
@@ -199,7 +199,7 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 		return false;
 	}
 
-	public boolean isUSWinterTime() {
+	public static boolean isUSWinterTime() {
 		return isUSWinterTime(LocalDate.now());
 	}
 
@@ -212,7 +212,7 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 		long hours = ChronoUnit.HOURS.between(fromDate, toDate);
 	}
 
-	public Calendar toCalendar(LocalDateTime dateTime) {
+	public static Calendar toCalendar(LocalDateTime dateTime) {
 		Calendar calendar = Calendar.getInstance();
 		calendar.clear();
 		calendar.set(dateTime.getYear(), dateTime.getMonthValue(), dateTime.getDayOfMonth(), dateTime.getHour(),
@@ -220,7 +220,7 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 		return calendar;
 	}
 
-	public Lunar toLunar(LocalDateTime dateTime) {
+	public static Lunar toLunar(LocalDateTime dateTime) {
 		Solar s = new Solar();
 		s.setSolarDay(dateTime.getDayOfMonth());
 		s.setSolarMonth(dateTime.getMonthValue());
@@ -229,7 +229,7 @@ public class LocalDateTimeHandler extends DateTimeUtilCommon {
 		return lunar;
 	}
 
-	public LocalDateTime toLocalDateTime(Lunar lunar) {
+	public static LocalDateTime toLocalDateTime(Lunar lunar) {
 		Solar s = LunarSolarConverter.LunarToSolar(lunar);
 		return LocalDateTime.of(s.getSolarYear(), s.getSolarMonth(), s.getSolarDay(), 0, 0, 0);
 	}

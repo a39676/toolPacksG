@@ -27,7 +27,7 @@ public abstract class DateTimeUtilCommon {
 
 	public static final Map<String, String> DATE_FORMAT_REGEXPS = new HashMap<String, String>() ;
 	
-	public String determineDateFormat(String dateString) {
+	public static String determineDateFormat(String dateString) {
 	    for (String regexp : DATE_FORMAT_REGEXPS.keySet()) {
 	        if (dateString.toLowerCase().matches(regexp)) {
 	            return DATE_FORMAT_REGEXPS.get(regexp);
@@ -41,7 +41,7 @@ public abstract class DateTimeUtilCommon {
 	 * @param dateInput
 	 * @return
 	 */
-	public LocalDateTime dateToLocalDateTime(Date dateInput) {
+	public static LocalDateTime dateToLocalDateTime(Date dateInput) {
 		if(dateInput != null) {
 			return LocalDateTime.ofInstant(dateInput.toInstant(), ZoneId.systemDefault());
 		} else {
@@ -54,7 +54,7 @@ public abstract class DateTimeUtilCommon {
 	 * @param inputLocalDateTime
 	 * @return
 	 */
-	public Date localDateTimeToDate(LocalDateTime inputLocalDateTime) {
+	public static Date localDateTimeToDate(LocalDateTime inputLocalDateTime) {
 		return Date.from(inputLocalDateTime.atZone(ZoneId.systemDefault()).toInstant());
 	}
 	
